@@ -1,14 +1,16 @@
 include <panohead_config.scad>
 
+// 3.6 depth original hole
 plate_size = 36;
 mount_clearance = 0.3;
 mounting_screw_diameter = 6.31;
-mounting_screw_head_diameter = 10.9;
+mounting_screw_head_diameter = nut_1_4; // 10.9;
 
 
 
 
-h1=plate_size/5; //=7.2
+h1_screwhead=4.2;
+h1=plate_size/5; // /5=7.2
 msr=mounting_screw_diameter/2;
 mshr=mounting_screw_head_diameter/2;
 
@@ -19,7 +21,7 @@ module mounting_screw_hole() {
 	color("silver") union() {
 		cylinder(h1*2,msr+mount_clearance,msr+mount_clearance,$fn=30);
 		translate([0,0,0.5*h1]) cylinder(1,mshr+mount_clearance,mshr+mount_clearance,$fn=60);
-		translate([0,0,-0.01]) cylinder(0.5*h1+0.02,mshr-0.1,mshr+mount_clearance,$fn=60);
+		translate([0,0,-0.01]) cylinder(h1_screwhead+0.02,mshr-0.1,mshr+mount_clearance,$fn=6);
 	}
 }
 
@@ -112,7 +114,7 @@ module cam() {
 
 
 module quickmount() {
-plate();
+plate();/*
 difference() {
 	socket();
 	cylinder(h1*4,msr+mount_clearance,msr+mount_clearance,true,$fn=30);
@@ -122,7 +124,7 @@ difference() {
 	}
 	translate([plate_size/2,0,-2*h1-1]) cube([2*h1+1,0.5,2*h1],true); //Distance mark
 }
-translate([0,-plate_size/2-sqrt(2)*h1-3+0.1,0]) cam();
+translate([0,-plate_size/2-sqrt(2)*h1-3+0.1,0]) cam();*/
 }
 
 quickmount();
